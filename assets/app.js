@@ -157,7 +157,7 @@
     else if(hash==="#dashboard"){renderDashboard();window.scrollTo(0,0);}
     else if(hash==="#profile"){renderProfile();window.scrollTo(0,0);}
     else if(hash==="#reset-password"){renderPasswordReset();window.scrollTo(0,0);}
-    else {document.getElementById("app").innerHTML=document.querySelector("#home")?.outerHTML||document.getElementById("app").innerHTML;window.scrollTo(0,0);}
+    else { if(!document.querySelector("#home")){location.replace(location.pathname+location.search);return;} window.scrollTo(0,0); }
   }
   document.getElementById("quick-quote").addEventListener("submit",e=>{e.preventDefault();const reg=document.getElementById("hero-registration").value.toUpperCase().trim();location.hash="#quote/"+encodeURIComponent(reg);});
   window.addEventListener("hashchange",route);
